@@ -5,7 +5,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // Public site URL for absolute share-card links (Open Graph needs absolute URLs).
 // On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's production domain
 // (it follows custom domains automatically). SITE_URL overrides it.
-const FALLBACK_SITE = 'https://molicycling.vercel.app';
+const FALLBACK_SITE = 'https://moli-cycling.vercel.app';
 export function siteUrl(env: NodeJS.ProcessEnv = process.env): string {
   if (env.SITE_URL) return env.SITE_URL.replace(/\/$/, '');
   if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;

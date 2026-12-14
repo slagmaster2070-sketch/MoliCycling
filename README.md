@@ -21,7 +21,7 @@ Trail figures are copied from each route's public Komoot page (accessed 14 Dec 2
 Booking uses plain Google Maps / Google Travel links, so no API key and no cost. To show Google ratings and review text on the site itself, add a Google Places API key behind a Vercel function (not built).
 
 ## Deploy (Vercel)
-Live: **https://molicycling.vercel.app**
+Live: **https://moli-cycling.vercel.app**
 
 Share-card links (`og:image`, `og:url`, canonical) are absolute. They come from Vercel's `VERCEL_PROJECT_PRODUCTION_URL` at build time, so they follow a custom domain automatically; set `SITE_URL` to override.
 

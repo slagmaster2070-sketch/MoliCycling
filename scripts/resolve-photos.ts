@@ -11,7 +11,7 @@ import fs from 'node:fs';
 (globalThis as { __MOLIPOLI_RESOLVING__?: boolean }).__MOLIPOLI_RESOLVING__ = true;
 
 const OUT = process.env.PHOTOS_OUT || 'src/content/photos.generated.json';
-const UA = 'MoliCycling/1.0 (https://molicycling.vercel.app; build-time photo resolver)';
+const UA = 'MoliCycling/1.0 (https://moli-cycling.vercel.app; build-time photo resolver)';
 const GAP_MS = 1500;
 let last = 0, requests = 0;
 const realFetch = globalThis.fetch;

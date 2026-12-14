@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 (globalThis as { __MOLIPOLI_RESOLVING__?: boolean }).__MOLIPOLI_RESOLVING__ = true;
-const UA = 'MoliCycling/1.0 (https://molicycling.vercel.app; build-time photo resolver)';
+const UA = 'MoliCycling/1.0 (https://moli-cycling.vercel.app; build-time photo resolver)';
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
   await new Promise((r) => setTimeout(r, 1500));
