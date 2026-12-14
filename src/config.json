@@ -1,0 +1,14 @@
+{
+  "siteName": "MoliCycling",
+  "wordmark": ["Moli", "Cycling"],
+  "tagline": "Road and mountain-bike rides in Molise — plus where to eat, sleep and celebrate.",
+  "defaultDiscipline": "road",
+  "google": {
+    "mapsSearch": "https://www.google.com/maps/search/?api=1&query=",
+    "hotelsSearch": "https://www.google.com/travel/search?q=",
+    "regionSuffix": "Molise, Italy",
+    "staysQuery": "hotels in Molise",
+    "bikeStaysQuery": "bike friendly hotel Molise",
+    "bikeRentalQuery": "noleggio bici Molise"
+  }
+}
