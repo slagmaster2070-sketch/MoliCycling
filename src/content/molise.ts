@@ -30,6 +30,14 @@ const focataPhoto = {
   credit: 'Supplied by the MoliCycling team', license: 'used with permission', pageUrl: '', caption: 'La Focata: the bonfire for Sant’Anastasio in the square at Acquaviva',
 };
 
+// Photos supplied from the restaurants' own channels, used with the owners' permission (Dec 2026).
+const ownerPhoto = (dir: string, file: string, caption: string, credit: string, pageUrl: string) => ({
+  src: `/photos/${dir}/${file}-1536.jpg`, thumb: `/photos/${dir}/${file}-768.jpg`,
+  srcset: `/photos/${dir}/${file}-768.jpg 768w, /photos/${dir}/${file}-1536.jpg 1536w`,
+  credit, license: 'used with permission', pageUrl, caption,
+});
+const ausaPhoto = (file: string, caption: string) => ownerPhoto('ausa', file, caption, 'Ausa Ristorante', 'https://www.ausaristorante.it/');
+
 const towns: Town[] = [
   { name: 'Campobasso', lat: 41.5603, lon: 14.6627, blurb: 'The regional capital, with a castle on the hill and the best base for the south.' },
   { name: 'Termoli', lat: 42.0010, lon: 14.9960, blurb: 'Seaside town with a walled old quarter, beaches and ferries to the Tremiti Islands.' },
@@ -225,6 +233,12 @@ const places: Place[] = [
     bestTime: 'evening', durationMin: 90, tags: ['Restaurant', 'Osteria', 'Old town'], source: { kind: 'editorial', reviewed: '2026-11-14', note: 'Recommended by the MoliCycling team. Address from public listings — confirm hours before visiting.' } },
   { id: 'ausa', name: 'Ausa Ristorante', category: 'eat', area: 'Isernia', address: 'Via Occidentale 109, 86170 Isernia (IS)',
     lat: 41.5930, lon: 14.2290, photo: 'none',
+    images: [
+      ausaPhoto('piatto', 'A signature pasta at Ausa'),
+      ausaPhoto('chef', 'Chefs Anisia Cafiero and Pasquale De Biase'),
+      ausaPhoto('tortello', 'A single tortello, Ausa style'),
+      ausaPhoto('impiattamento', 'Plating in the Ausa kitchen'),
+    ],
     tagline: 'A contemporary restaurant on Via Occidentale, listed for vegetarian dishes with vegan options.',
     body: 'A MoliCycling pick in Isernia — a good choice if your group includes vegetarians. Book ahead and check opening days on TripAdvisor.',
     links: [{ label: 'TripAdvisor', url: 'https://it.tripadvisor.ch/Restaurant_Review-g1055426-d28039022-Reviews-Ausa_Ristorante-Isernia_Province_of_Isernia_Molise.html' }],
