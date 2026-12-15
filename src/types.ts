@@ -189,6 +189,8 @@ export interface CyclingRoute {
   start?: string;
   /** public route pages: Komoot tour, Strava segment/route; leave empty rather than guess */
   komoot?: string;
+  /** Komoot map widget for this route (www.komoot.com/…/embed?…); only Komoot URLs are rendered */
+  komootEmbed?: string;
   strava?: string;
   /** where the published figures came from */
   sourceNote?: string;

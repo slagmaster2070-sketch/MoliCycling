@@ -691,3 +691,6 @@ html, body { overflow-x: clip; }
 .cycling .discipline-switch .count { color: var(--text-2); font-weight: 400; }
 .cycling .discipline-copy { margin: 0 0 28px; max-width: 760px; }
 .cycling .discipline-copy .title { font-size: clamp(24px, 3vw, 32px); margin: 0 0 6px; }
+.route-embed { margin: 20px 0; }
+.route-embed iframe { display: block; width: 100%; border: 0; border-radius: 18px; background: #111; }
+@media (max-width: 734px) { .route-embed iframe { height: 520px; } }

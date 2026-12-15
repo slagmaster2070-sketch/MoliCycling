@@ -104,6 +104,37 @@ export function initialDiscipline(search: string = location.search): Discipline 
   return config.defaultDiscipline === 'mtb' ? 'mtb' : 'road';
 }
 
+/** Only a Komoot route widget (https://www.komoot.com/(smart)tour/…/embed) may be framed. */
+export function komootEmbedSrc(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:' || u.hostname !== 'www.komoot.com' || u.username || u.password || u.port) return undefined;
+    if (!/^\/(smarttour|tour)\/[A-Za-z0-9]+(\/[a-z0-9-]+)?\/embed$/.test(u.pathname)) return undefined;
+    return u.toString();
+  } catch { return undefined; }
+}
+
+function KomootMap({ route }: { route: CyclingRoute }) {
+  const src = komootEmbedSrc(route.komootEmbed);
+  if (!src) return null;
+  return (
+    <figure className="route-embed">
+      <iframe
+        src={src}
+        title={`Komoot map and elevation profile: ${route.name}`}
+        height={config.komootEmbed.height}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        allow="fullscreen"
+        allowFullScreen
+      />
+      <figcaption className="caption">Map, elevation profile and GPX by Komoot. The map loads from komoot.com when you open a ride.</figcaption>
+    </figure>
+  );
+}
+
 export const routesFor = (routes: CyclingRoute[], d: Discipline) => routes.filter((r) => (r.discipline ?? 'road') === d);
 
 export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Place[]; onPlace: (p: Place) => void }) {
@@ -166,6 +197,7 @@ export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Pl
                   <div className="route-body">
                     {r.gallery && <RouteGallery route={r} />}
                     <p>{r.body}</p>
+                    <KomootMap route={r} />
                     <p className="route-via">{[...new Set(r.waypoints.map((w) => w.name))].join(' → ')}{r.shape === 'out-and-back' ? ' → back' : r.shape === 'loop' ? ' ↺' : ''}</p>
                     <div className="route-stops">
                       {r.stops.map((id) => byId.get(id)).filter(Boolean).map((p) => (

@@ -1,5 +1,5 @@
 {
-  "_readme": "MoliCycling trails. Edit this file to add, remove or change rides — the site reads it at build time. km / climbM / duration / difficulty are copied from each route's public Komoot page (accessed 2026-12-14); do not estimate. Add a Strava segment or route URL in \"strava\" when you have one; leave it out rather than guess. Waypoints are towns the route passes, used only to draw the small route map.",
+  "_readme": "MoliCycling trails. Edit this file to add, remove or change rides — the site reads it at build time. km / climbM / duration / difficulty are copied from each route's public Komoot page (accessed 2026-12-14); do not estimate. \"komootEmbed\" is the Komoot map widget (the route's Komoot link + /embed?...), shown when a visitor opens the trail. Add a Strava segment or route URL in \"strava\" when you have one; leave it out rather than guess. Waypoints are towns the route passes, used only to draw the small route map.",
   "headline": "Ride Molise.",
   "sub": "Empty provincial roads, Giro d’Italia climbs and grassy sheep tracks older than Rome. Pick your bike.",
   "base": "Molise",
@@ -38,6 +38,7 @@
       "tagline": "The big one: up to the ski plateau under Monte Miletto, Molise’s highest peak.",
       "body": "From the knife-making town of Frosolone, drop toward Bojano and climb to Campitello Matese at about 1,400 m. The road from San Massimo is the classic ascent, used for Giro d’Italia summit finishes. Bring a windproof for the descent; the plateau is cold even in June.",
       "komoot": "https://www.komoot.com/smarttour/40458132",
+      "komootEmbed": "https://www.komoot.com/smarttour/40458132/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }, { "name": "Cantalupo nel Sannio", "lat": 41.5220, "lon": 14.3920 },
         { "name": "San Massimo", "lat": 41.4930, "lon": 14.4100 }, { "name": "Campitello Matese", "lat": 41.4630, "lon": 14.3880 },
@@ -52,6 +53,7 @@
       "tagline": "The queen stage: over 2,200 m of climbing to one of the highest villages in the Apennines.",
       "body": "A full mountain day through the Alto Molise: Bagnoli del Trigno’s rock-built village, Pescolanciano and Carovilli, then the long drag up to Capracotta at about 1,420 m. It’s open, exposed country. Ride it in summer, with food in your pockets and lights for the tunnels of beech forest.",
       "komoot": "https://www.komoot.com/smarttour/46350374",
+      "komootEmbed": "https://www.komoot.com/smarttour/46350374/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Bagnoli del Trigno", "lat": 41.7025, "lon": 14.4572 }, { "name": "Pescolanciano", "lat": 41.6800, "lon": 14.3380 },
         { "name": "Carovilli", "lat": 41.7130, "lon": 14.2950 }, { "name": "Vastogirardi", "lat": 41.7760, "lon": 14.2580 },
@@ -67,6 +69,7 @@
       "tagline": "Steep ramps along the Matese wall, past the WWF gorges and waterfalls.",
       "body": "Bojano, home of fior di latte, sits at the foot of the Matese. This loop climbs to the villages on its flank, Campochiaro and Guardiaregia, with the WWF reserve’s gorges just above the road. Finish with a mozzarella in Bojano.",
       "komoot": "https://www.komoot.com/smarttour/e1110862309/la-riserva-regionale-guardiaregia-campochiaro-loop-from-bojano",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1110862309/la-riserva-regionale-guardiaregia-campochiaro-loop-from-bojano/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Bojano", "lat": 41.4840, "lon": 14.4720 }, { "name": "Campochiaro", "lat": 41.4500, "lon": 14.5070 },
         { "name": "Guardiaregia", "lat": 41.4340, "lon": 14.5410 }, { "name": "Vinchiaturo", "lat": 41.4930, "lon": 14.5920 },
@@ -81,6 +84,7 @@
       "tagline": "Panoramic roads around the Sanctuary of Castelpetroso and Carpinone’s castle.",
       "body": "A compact, punchy loop from Frosolone: down past the neo-Gothic Basilica of the Addolorata at Castelpetroso, round to Carpinone’s medieval village and back up to the plateau. Short enough for a morning, hilly enough to count.",
       "komoot": "https://www.komoot.com/smarttour/46351600",
+      "komootEmbed": "https://www.komoot.com/smarttour/46351600/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }, { "name": "Castelpetroso", "lat": 41.5600, "lon": 14.3450 },
         { "name": "Carpinone", "lat": 41.5900, "lon": 14.3230 }, { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }
@@ -94,6 +98,7 @@
       "tagline": "Into the silver-fir forests of a UNESCO biosphere reserve.",
       "body": "North from Frosolone to Civitanova del Sannio, then through the Collemeluccio–Montedimezzo forests, among the last stands of silver fir in the Apennines. Cool and shady even in August.",
       "komoot": "https://www.komoot.com/smarttour/36347052",
+      "komootEmbed": "https://www.komoot.com/smarttour/36347052/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }, { "name": "Civitanova del Sannio", "lat": 41.6700, "lon": 14.4030 },
         { "name": "Pescolanciano", "lat": 41.6800, "lon": 14.3380 }, { "name": "Collemeluccio", "lat": 41.7100, "lon": 14.3000 },
@@ -108,6 +113,7 @@
       "tagline": "Olive groves to a turquoise lake under the Mainarde, past a Benedictine abbey.",
       "body": "From Venafro’s Renaissance castle up the Volturno valley to the lake at Castel San Vincenzo, with the abbey of San Vincenzo al Volturno and the river’s springs on the way. Lunch at Ristorante Volturno in Colli makes it a perfect day.",
       "komoot": "https://www.komoot.com/smarttour/e1373978486/lago-di-castel-san-vicenzo-from-venafro-loop-tour",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1373978486/lago-di-castel-san-vicenzo-from-venafro-loop-tour/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Venafro", "lat": 41.4852, "lon": 14.0442 }, { "name": "Montaquila", "lat": 41.5660, "lon": 14.1130 },
         { "name": "Colli a Volturno", "lat": 41.6000, "lon": 14.1050 }, { "name": "Rocchetta a Volturno", "lat": 41.6240, "lon": 14.0810 },
@@ -123,6 +129,7 @@
       "tagline": "A short family loop around the lake and down to the abbey.",
       "body": "The easiest way to see the upper Volturno: round the turquoise reservoir under the Mainarde and down to the 9th-century crypt of San Vincenzo al Volturno. Good for e-bikes and mixed groups.",
       "komoot": "https://www.komoot.com/smarttour/e1242064438/lake-castel-san-vincenzo-and-abbey-loop",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1242064438/lake-castel-san-vincenzo-and-abbey-loop/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Castel San Vincenzo", "lat": 41.6560, "lon": 14.0610 }, { "name": "Lago di Castel San Vincenzo", "lat": 41.6600, "lon": 14.0450 },
         { "name": "San Vincenzo al Volturno", "lat": 41.6473, "lon": 14.0610 }, { "name": "Castel San Vincenzo", "lat": 41.6560, "lon": 14.0610 }
@@ -136,6 +143,7 @@
       "tagline": "Sea views, dunes and the hill town of ventricina salami.",
       "body": "North along the coast from Termoli’s walled old town past Petacciato, then inland up to Montenero di Bisaccia, the home of ventricina, and back down to the sea. Rideable all year; go early in summer.",
       "komoot": "https://www.komoot.com/smarttour/e1110818248/from-termoli-to-montenero-di-bisaccia-loop-tour-along-the-adriatic-coast",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1110818248/from-termoli-to-montenero-di-bisaccia-loop-tour-along-the-adriatic-coast/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Termoli", "lat": 42.0010, "lon": 14.9960 }, { "name": "Petacciato", "lat": 42.0113, "lon": 14.8594 },
         { "name": "Montenero di Bisaccia", "lat": 41.9600, "lon": 14.7800 }, { "name": "Guglionesi", "lat": 41.9140, "lon": 14.9150 },
@@ -150,6 +158,7 @@
       "tagline": "Rolling wheat hills to a Roman amphitheatre and a Romanesque cathedral.",
       "body": "Inland from the coast through the Basso Molise hills to Larino, with its cathedral and Roman amphitheatre, returning via San Martino in Pensilis, home of the Carrese ox-cart race and pampanella.",
       "komoot": "https://www.komoot.com/smarttour/e1261828363/larino-and-san-martino-in-pensilis-loop-from-termoli",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1261828363/larino-and-san-martino-in-pensilis-loop-from-termoli/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Termoli", "lat": 42.0010, "lon": 14.9960 }, { "name": "Guglionesi", "lat": 41.9140, "lon": 14.9150 },
         { "name": "Larino", "lat": 41.8030, "lon": 14.9150 }, { "name": "San Martino in Pensilis", "lat": 41.8700, "lon": 15.0110 },
@@ -164,6 +173,7 @@
       "tagline": "A short seaside spin with one honest climb to a hilltop village.",
       "body": "Ideal before a beach afternoon: along the coast, up to Petacciato’s balcony over the Adriatic, and back for an aperitivo on Termoli’s seafront.",
       "komoot": "https://www.komoot.com/smarttour/e1261861700/petacciato-loop-from-termoli",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1261861700/petacciato-loop-from-termoli/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Termoli", "lat": 42.0010, "lon": 14.9960 }, { "name": "Petacciato", "lat": 42.0113, "lon": 14.8594 },
         { "name": "Termoli", "lat": 42.0010, "lon": 14.9960 }
@@ -177,6 +187,7 @@
       "tagline": "Molise’s whole coastline in one flat, easy morning.",
       "body": "The Molise stretch of the Adriatic cycle route, from Termoli past Petacciato’s dunes and the Trigno river mouth to San Salvo just over the Abruzzo border. Take the train back to Termoli.",
       "komoot": "https://www.komoot.com/smarttour/e1102785330/adriatic-cycle-route-termoli-to-san-salvo",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1102785330/adriatic-cycle-route-termoli-to-san-salvo/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Termoli", "lat": 42.0010, "lon": 14.9960 }, { "name": "Petacciato Marina", "lat": 42.0350, "lon": 14.8700 },
         { "name": "Marina di Montenero", "lat": 42.0480, "lon": 14.7720 }, { "name": "San Salvo Marina", "lat": 42.0570, "lon": 14.7480 }
@@ -191,6 +202,7 @@
       "tagline": "Ride the shepherds’ highway: a grassy transhumance track below Campobasso.",
       "body": "The tratturi were the wide green roads that moved millions of sheep between Abruzzo and Puglia for two thousand years. This loop follows the Lucera–Castel di Sangro tratturo out of the regional capital. It’s Molise’s signature MTB ride.",
       "komoot": "https://www.komoot.com/smarttour/e1208714514/il-tratturo-lucera-castel-di-sangro-da-campobasso-giro-ad-anello",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1208714514/il-tratturo-lucera-castel-di-sangro-da-campobasso-giro-ad-anello/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Campobasso", "lat": 41.5603, "lon": 14.6627 }, { "name": "Ripalimosani", "lat": 41.6100, "lon": 14.6620 },
         { "name": "Matrice", "lat": 41.6180, "lon": 14.7110 }, { "name": "Campobasso", "lat": 41.5603, "lon": 14.6627 }
@@ -204,6 +216,7 @@
       "tagline": "A long gravel day on the greatest of the southern sheep tracks.",
       "body": "Suits a gravel bike or a fast MTB. The route follows the Pescasseroli–Candela tratturo, the same track that passes Saepinum’s Roman gates, through open wheat country and past villages built on the shepherds’ road.",
       "komoot": "https://www.komoot.com/smarttour/e1102610610/gravel-along-the-tratturo-pescasseroli-candela-loop-from-campobasso",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1102610610/gravel-along-the-tratturo-pescasseroli-candela-loop-from-campobasso/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Campobasso", "lat": 41.5603, "lon": 14.6627 }, { "name": "Vinchiaturo", "lat": 41.4930, "lon": 14.5920 },
         { "name": "Sepino", "lat": 41.4080, "lon": 14.6200 }, { "name": "Cercemaggiore", "lat": 41.4610, "lon": 14.7230 },
@@ -218,6 +231,7 @@
       "tagline": "Limestone gorges, waterfalls and beech forest on the wild side of the Matese.",
       "body": "A demanding loop into the WWF oasis above Bojano, home to the Quirino gorge and the Tibetan bridge near Roccamandolfi. Check trail conditions with the reserve first, especially after rain.",
       "komoot": "https://www.komoot.com/smarttour/e1208937644/da-bojano-alla-riserva-naturale-regionale-wwf-guardiaregia-campochiaro-giro-ad-anello",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1208937644/da-bojano-alla-riserva-naturale-regionale-wwf-guardiaregia-campochiaro-giro-ad-anello/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Bojano", "lat": 41.4840, "lon": 14.4720 }, { "name": "Campochiaro", "lat": 41.4500, "lon": 14.5070 },
         { "name": "Oasi WWF", "lat": 41.4200, "lon": 14.5300 }, { "name": "Guardiaregia", "lat": 41.4340, "lon": 14.5410 },
@@ -232,6 +246,7 @@
       "tagline": "The hills straight out of Isernia, up to the balcony village of Miranda.",
       "body": "The handiest MTB ride from Isernia: up through the woods to Miranda, with long views over the Volturno basin, then back down on dirt roads. A good warm-up before the bigger Matese days.",
       "komoot": "https://www.komoot.com/smarttour/e1208697639/sicai-cycle-route",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1208697639/sicai-cycle-route/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Isernia", "lat": 41.5960, "lon": 14.2330 }, { "name": "Miranda", "lat": 41.6460, "lon": 14.2470 },
         { "name": "Pesche", "lat": 41.6060, "lon": 14.2780 }, { "name": "Isernia", "lat": 41.5960, "lon": 14.2330 }
@@ -245,6 +260,7 @@
       "tagline": "An easy hour round a turquoise lake under the Mainarde.",
       "body": "The gentlest off-road ride in this guide, and a lovely one: right round the reservoir below the national-park peaks. Good for kids and first-time mountain bikers.",
       "komoot": "https://www.komoot.com/smarttour/e1229356665/lake-castel-san-vincenzo-loop",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1229356665/lake-castel-san-vincenzo-loop/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Castel San Vincenzo", "lat": 41.6560, "lon": 14.0610 }, { "name": "Lago di Castel San Vincenzo", "lat": 41.6600, "lon": 14.0450 },
         { "name": "Castel San Vincenzo", "lat": 41.6560, "lon": 14.0610 }
@@ -258,6 +274,7 @@
       "tagline": "Short and fun: sheep-track riding with fast singletrack below a castle on a rock.",
       "body": "Starts under the Castello d’Evoli and follows the tratturo through the Biferno valley countryside to Casalciprano, whose streets are an open-air museum of rural life. Some quick singletrack on the way back.",
       "komoot": "https://www.komoot.com/smarttour/e1240696935/castropignano-and-casalciprano-tratturo-loop",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1240696935/castropignano-and-casalciprano-tratturo-loop/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Castropignano", "lat": 41.6175, "lon": 14.5580 }, { "name": "Casalciprano", "lat": 41.5800, "lon": 14.5300 },
         { "name": "Castropignano", "lat": 41.6175, "lon": 14.5580 }
@@ -271,6 +288,7 @@
       "tagline": "Open upland meadows, limestone cliffs and a mountain hermitage.",
       "body": "The Frosolone uplands are prime MTB country: wide grassy plateaus at over 1,000 m, the Morgia Quadra cliffs, the hermitage of Sant’Egidio and the little lake of San Lorenzo. Watch for grazing cattle and horses.",
       "komoot": "https://www.komoot.com/smarttour/28484902",
+      "komootEmbed": "https://www.komoot.com/smarttour/28484902/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }, { "name": "Eremo di Sant’Egidio", "lat": 41.6150, "lon": 14.4250 },
         { "name": "Lago San Lorenzo", "lat": 41.6250, "lon": 14.4500 }, { "name": "Frosolone", "lat": 41.5995, "lon": 14.4483 }
@@ -284,6 +302,7 @@
       "tagline": "To the chapel on the summit, with the whole of Molise below.",
       "body": "A short mountain loop on the Montagnola Molisana ridge (about 1,400 m), up to the chapel on Monte Gonfalone. On clear days you can see from the Matese to the Maiella.",
       "komoot": "https://www.komoot.com/smarttour/43815781",
+      "komootEmbed": "https://www.komoot.com/smarttour/43815781/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Montagnola Molisana", "lat": 41.6180, "lon": 14.4200 }, { "name": "Monte Gonfalone", "lat": 41.6350, "lon": 14.4050 },
         { "name": "Montagnola Molisana", "lat": 41.6180, "lon": 14.4200 }
@@ -297,6 +316,7 @@
       "tagline": "Alto Molise: beech forest, high pasture and the town of bells.",
       "body": "A big mountain loop from Agnone through the woods and pastures of the Alto Molise. Finish at the Marinelli bell foundry and a plate of caciocavallo. Very good fitness needed.",
       "komoot": "https://www.komoot.com/smarttour/36300987",
+      "komootEmbed": "https://www.komoot.com/smarttour/36300987/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Agnone", "lat": 41.8100, "lon": 14.3756 }, { "name": "Belmonte del Sannio", "lat": 41.8230, "lon": 14.4220 },
         { "name": "Pietrabbondante", "lat": 41.7390, "lon": 14.3870 }, { "name": "Agnone", "lat": 41.8100, "lon": 14.3756 }
@@ -310,6 +330,7 @@
       "tagline": "Over the Matese to Lake Letino and Lake Gallo, and back to the castle village.",
       "body": "From Roccamandolfi, with its castle ruins and Tibetan bridge, over the high Matese into Campania for views of Lake Letino and Lake Gallo, then back. A serious mountain day.",
       "komoot": "https://www.komoot.com/smarttour/42384097",
+      "komootEmbed": "https://www.komoot.com/smarttour/42384097/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Roccamandolfi", "lat": 41.4970, "lon": 14.3550 }, { "name": "Lago di Gallo", "lat": 41.4640, "lon": 14.2250 },
         { "name": "Letino", "lat": 41.4530, "lon": 14.2520 }, { "name": "Roccamandolfi", "lat": 41.4970, "lon": 14.3550 }
@@ -323,6 +344,7 @@
       "tagline": "The epic: from the olive groves of Venafro deep into the Matese massif.",
       "body": "The longest MTB loop here: from Venafro up into the Matese to Lake Gallo and back. Plan water and food carefully, as the mountain stretches are remote.",
       "komoot": "https://www.komoot.com/smarttour/e1374534849/lake-gallo-matese-loop-from-venafro",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1374534849/lake-gallo-matese-loop-from-venafro/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Venafro", "lat": 41.4852, "lon": 14.0442 }, { "name": "Pozzilli", "lat": 41.5110, "lon": 14.0640 },
         { "name": "Lago di Gallo", "lat": 41.4640, "lon": 14.2250 }, { "name": "Venafro", "lat": 41.4852, "lon": 14.0442 }
@@ -336,6 +358,7 @@
       "tagline": "Big skies over the Fortore valley and Molise’s largest lake.",
       "body": "Eastern Molise at its emptiest: rolling hills, wheat and wind farms above the long Occhito reservoir on the Puglia border. Little shade, so avoid midsummer afternoons.",
       "komoot": "https://www.komoot.com/smarttour/e1239914111/tour-of-lago-di-occhito-and-sant-el",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1239914111/tour-of-lago-di-occhito-and-sant-el/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Sant’Elia a Pianisi", "lat": 41.6200, "lon": 14.8760 }, { "name": "Lago di Occhito", "lat": 41.5800, "lon": 14.9450 },
         { "name": "Sant’Elia a Pianisi", "lat": 41.6200, "lon": 14.8760 }
@@ -349,6 +372,7 @@
       "tagline": "Round the Biferno’s reservoir and the long Liscione viaduct.",
       "body": "A moderate loop around Lake Guardialfiera (Lago del Liscione) in the hills between Campobasso and the coast. It combines well with a visit to Larino.",
       "komoot": "https://www.komoot.com/smarttour/e1208686903/il-lago-di-guardialfiera-giro-ad-anello",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1208686903/il-lago-di-guardialfiera-giro-ad-anello/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Guardialfiera", "lat": 41.8030, "lon": 14.7920 }, { "name": "Lago di Guardialfiera", "lat": 41.8200, "lon": 14.8200 },
         { "name": "Guardialfiera", "lat": 41.8030, "lon": 14.7920 }
@@ -362,6 +386,7 @@
       "tagline": "A short woodland loop around a Samnite hillfort near Campobasso.",
       "body": "Monte Vairano carries the walls of a Samnite hilltop town; the oak woods of Bosco Faiete around it are a local MTB playground, with trails mapped on Komoot and Trailforks. Quick to reach from Campobasso.",
       "komoot": "https://www.komoot.com/smarttour/e1240687790/monte-vairano-and-bosco-faiete-loop",
+      "komootEmbed": "https://www.komoot.com/smarttour/e1240687790/monte-vairano-and-bosco-faiete-loop/embed?layout=classic&profile=1&line=4f6814",
       "waypoints": [
         { "name": "Busso", "lat": 41.5540, "lon": 14.5600 }, { "name": "Monte Vairano", "lat": 41.5420, "lon": 14.5860 },
         { "name": "Busso", "lat": 41.5540, "lon": 14.5600 }
