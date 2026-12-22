@@ -11,6 +11,8 @@ export const PHOTO_BLOCKLIST = [
   'Hala_Pharmacy', 'Wine_Drinking_in_a_Spring_Garden', 'ISS062-E-45326', 'Modern_Kuwaiti_sweets_(Knafeh)', 'Matcha_tea_latte', 'M-84AB-tanks', 'Kuwait_cosmopolis',
   'panorama_Ascona-2008', 'Pensilina_terminal_autobus', 'Glam_on_Tour_Montreux', 'national_parks_portfolio', 'Qatar_National_Day', 'Hubble_Reveals', 'Christmas_in_Lucerne_2019', 'World_Band_Festival_Luzern', 'LCCN2001701212', 'Geriebene_Kartoffeln', 'Lindt_%26_Spr', 'James_Gray_at_the_2026',
   'Santa_Maria_sopra_Minerva_(Rome)', 'The_Ponte_Delle_Torri_-_Spoleto_C.1840', 'PG-Perugia-1916-Collegio-del-Cambio', 'Mastro_Raphael_(Spoleto', 'Albano_Laziale_-_chiesa_di_San_Francesco',
+  // grey sky / wrong subject, reviewed 2026-12-22
+  'SanBasso_002', 'Avezzano_zampognari', 'praia_de_Lari', 'Pampanella_Contento',
   'Ponte_Vecchio_IMG_7979', 'Funerali_Duse_Asolo', 'Touring_Club_Italiano', 'Museo_Maffeiano', 'Panorama_di_Vittorio_Veneto', 'Collage_Vicenza', 'Ponte_San_Cristoforo',
 ];
 export const isBlocked = (pageUrl?: string) => !!pageUrl && PHOTO_BLOCKLIST.some((b) => pageUrl.includes(b));

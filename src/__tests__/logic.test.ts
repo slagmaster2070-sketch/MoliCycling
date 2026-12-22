@@ -227,8 +227,8 @@ describe('themes & official portal material', () => {
   it('official references point at the regional portal', () => {
     for (const p of molise.places.filter((x) => x.ref)) expect(p.ref!.url).toMatch(/^https:\/\/www\.visitmolise\.eu\/en\//);
   });
-  it('hero reads "Il Molise In bici."', () => {
-    expect(`${molise.hero.headline} ${molise.hero.accent}`).toBe('Il Molise In bici.');
+  it('hero reads "Molise Cycling Paradise"', () => {
+    expect(`${molise.hero.headline} ${molise.hero.accent}`).toBe('Molise Cycling Paradise');
   });
 });
 
@@ -280,6 +280,7 @@ describe('layout order', () => {
 });
 
 import { googleBikeUrl } from '../lib/cycling';
+import config from '../config.json';
 import { initialDiscipline, routesFor } from '../components/Outdoors';
 describe('Ride Molise: road & MTB trails', () => {
   const c = molise.cycling!;
@@ -287,6 +288,8 @@ describe('Ride Molise: road & MTB trails', () => {
   it('offers at least 8 road rides and 8 MTB trails', () => {
     expect(routesFor(c.routes, 'road').length).toBeGreaterThanOrEqual(8);
     expect(routesFor(c.routes, 'mtb').length).toBeGreaterThanOrEqual(8);
+    const isernia = molise.towns!.find((x) => x.name === config.defaultBase)!;
+    for (const d of ['road', 'mtb'] as const) expect(routesFor(c.routes, d, isernia)[0].start).toBe('Isernia');
   });
   it('every trail has published figures, a Komoot link, unique id and stops that exist in the guide', () => {
     const seen = new Set<string>();
@@ -317,7 +320,7 @@ describe('Ride Molise: road & MTB trails', () => {
     expect(u.searchParams.get('waypoints')).toContain('Campitello Matese');
   });
   it('the hero has the cycling angle', () => {
-    expect(molise.hero.accent).toBe('In bici.');
+    expect(molise.hero.accent).toBe('Cycling Paradise');
     expect(molise.nature!.stats.length).toBe(4);
   });
 });

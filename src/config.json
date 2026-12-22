@@ -6,6 +6,11 @@
   ],
   "tagline": "Road and mountain-bike rides in Molise — plus where to eat, sleep and celebrate.",
   "defaultDiscipline": "road",
+  "defaultBase": "Isernia",
+  "hero": {
+    "headline": "Molise",
+    "accent": "Cycling Paradise"
+  },
   "google": {
     "mapsSearch": "https://www.google.com/maps/search/?api=1&query=",
     "hotelsSearch": "https://www.google.com/travel/search?q=",

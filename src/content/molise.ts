@@ -1,6 +1,7 @@
 import type { CityGuide, Festival, Place, Town, Venue } from '../types';
 import { MOLISE_VIEW } from './molise-geo';
 import trails from './trails.json';
+import config from '../config.json';
 
 // Editorial seed for Molise. Rules for this file:
 //  • Only long-established sights, products and traditions — no restaurant or bar
@@ -215,7 +216,7 @@ const places: Place[] = [
     tagline: 'Hand-rolled pasta with pork ragù, lamb, truffles and mountain greens.',
     body: 'Inland Molise eats from the hills: cavatelli, lamb with cheese and eggs, “sagne” with beans, and local truffle in season. Lunch is the big meal.',
     bestTime: 'afternoon', durationMin: 90, priceLevel: 2, tags: ['Pasta', 'Signature dish'], source: ed() },
-  { id: 'pampanella', photo: 'Pampanella San Martino in Pensilis || Pampanella || San Martino in Pensilis', name: 'Pampanella', category: 'eat', area: 'San Martino in Pensilis', lat: 41.8700, lon: 15.0110,
+  { id: 'pampanella', photo: 'none', name: 'Pampanella', category: 'eat', area: 'San Martino in Pensilis', lat: 41.8700, lon: 15.0110,
     tagline: 'Pork baked with sweet and hot paprika — the pride of San Martino in Pensilis.',
     bestTime: 'afternoon', durationMin: 60, priceLevel: 1, tags: ['Signature dish'], source: ed() },
   { id: 'fior-di-latte', photo: 'Mozzarella fior di latte', name: 'Fior di latte of Bojano', category: 'eat', area: 'Bojano', lat: 41.4840, lon: 14.4720,
@@ -355,9 +356,9 @@ export const molise: CityGuide = {
   lat: 41.5603,
   lon: 14.6627,
   curated: true,
-  hero: { headline: 'Il Molise', accent: 'In bici.', subhead: 'Empty roads, Giro climbs and sheep tracks older than Rome. Road or MTB — pick your ride.', wiki: 'Molise',
+  hero: { headline: config.hero.headline, accent: config.hero.accent, subhead: 'Empty roads, Giro climbs and sheep tracks older than Rome. Road or MTB — pick your ride.', wiki: 'Molise',
     // crossfading hero photos (Wikipedia lead images, CC-licensed); art shows until they load
-    slides: ['Campitello Matese', 'Capracotta', 'Termoli', 'Saepinum', 'Agnone'] },
+    slides: ['Castel San Vincenzo', 'Campitello Matese', 'Termoli', 'Pietrabbondante', 'Agnone'] },
   facts: [
     { value: '136', label: 'towns (comuni), most of them hill villages' },
     { value: '≈65', label: 'people per km² — about a third of the Italian average' },

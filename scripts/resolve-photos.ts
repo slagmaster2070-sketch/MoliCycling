@@ -70,6 +70,7 @@ async function event(label: string, spec: { queries: string[]; must: string } | 
 for (const city of Object.values(CURATED)) {
   console.log(`\n== ${city.name}`);
   for (const r of city.hero.slides ?? [city.hero.wiki ?? city.name]) await single(`hero: ${r}`, { wiki: r, name: r });
+  for (const t of city.towns ?? []) await single(`town: ${t.name}`, { wiki: t.name, name: t.name, photo: `${t.name} panorama || ${t.name}` });
   for (const p of city.places) {
     if (p.images?.length || p.photo === 'none' || p.image) continue;
     await single(`place: ${p.name}`, { photo: p.photo, wiki: p.wiki, name: p.name, area: p.area });

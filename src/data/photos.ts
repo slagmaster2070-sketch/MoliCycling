@@ -1,6 +1,7 @@
 import { cachedJson, HOUR } from './http';
 import { wikiSummary } from './wiki';
 import manifest from '../content/photos.generated.json';
+import picks from '../content/photo-picks.json';
 
 // Photos are resolved ahead of time by scripts/resolve-photos.ts and shipped in
 // photos.generated.json, so visitors' browsers don't hammer the Wikimedia API
@@ -169,6 +170,12 @@ export function getPhoto(ref: PhotoRef): Promise<PhotoResult | null> {
 }
 
 async function resolve(ref: PhotoRef): Promise<PhotoResult | null> {
+  // Editor's choice for this exact slot (photo-picks.json) beats every automatic source.
+  const pick = (picks as Record<string, string>)[sigSingle(ref)];
+  if (pick) {
+    const p = await commonsPage(pick).catch(() => null);
+    if (p) return toResult(p);
+  }
   if (ref.photo === 'none') return null; // e.g. restaurants: a random town photo would mislead
   if (ref.photo?.startsWith('File:')) {
     const p = await commonsPage(ref.photo).catch(() => null);

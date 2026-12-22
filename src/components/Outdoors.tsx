@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { CityGuide, CyclingRoute, Discipline, Festival, Place } from '../types';
+import type { CityGuide, CyclingRoute, Discipline, Festival, Place, Town } from '../types';
 import config from '../config.json';
 import { googleSearchUrl, googleStaysUrl } from './BookNow';
 import { safeHref } from '../lib/safeUrl';
 import { useEventPhotos, usePhoto } from '../hooks';
 import { nextOccurrence, relativeDays } from '../lib/festivals';
+import { distanceKm } from '../lib/geo';
 import { wallClock } from '../lib/time';
 import { searchPhotos, type PhotoResult } from '../data/photos';
 import { REGION_PATHS, project, MOLISE_VIEW } from '../content/molise-geo';
@@ -130,21 +131,27 @@ function KomootMap({ route }: { route: CyclingRoute }) {
         allow="fullscreen"
         allowFullScreen
       />
-      <figcaption className="caption">Map, elevation profile and GPX by Komoot. The map loads from komoot.com when you open a ride.</figcaption>
+      <figcaption className="caption">Map, elevation profile and GPX by Komoot. Zoom and drag to explore. GPX download needs a free Komoot account.</figcaption>
     </figure>
   );
 }
 
-export const routesFor = (routes: CyclingRoute[], d: Discipline) => routes.filter((r) => (r.discipline ?? 'road') === d);
+/** Rides for one discipline; with a base town, the rides starting nearest to it come first. */
+export function routesFor(routes: CyclingRoute[], d: Discipline, base?: { lat: number; lon: number }): CyclingRoute[] {
+  const list = routes.filter((r) => (r.discipline ?? 'road') === d);
+  if (!base) return list;
+  const km = (r: CyclingRoute) => (r.waypoints[0] ? distanceKm(base.lat, base.lon, r.waypoints[0].lat, r.waypoints[0].lon) : Infinity);
+  return list.map((r) => ({ r, km: km(r) })).sort((a, b) => a.km - b.km).map((x) => x.r);
+}
 
-export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Place[]; onPlace: (p: Place) => void }) {
+export function Cycling({ city, base, places, onPlace }: { city: CityGuide; base?: Town; places: Place[]; onPlace: (p: Place) => void }) {
   const c = city.cycling;
   const [disc, setDisc] = useState<Discipline>(initialDiscipline);
-  const list = c ? routesFor(c.routes, disc) : [];
+  const list = c ? routesFor(c.routes, disc, base) : [];
   const [open, setOpen] = useState<string>(list[0]?.id ?? '');
   const pick = (d: Discipline) => {
     setDisc(d);
-    setOpen(c ? routesFor(c.routes, d)[0]?.id ?? '' : '');
+    setOpen(c ? routesFor(c.routes, d, base)[0]?.id ?? '' : '');
     try { localStorage.setItem('mc:discipline', d); } catch { /* ignore */ }
     const url = new URL(location.href); url.searchParams.set('ride', d); history.replaceState(null, '', url);
   };
@@ -153,6 +160,8 @@ export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Pl
     window.addEventListener('mc:discipline', f);
     return () => window.removeEventListener('mc:discipline', f);
   });
+  // A new base re-sorts the list, so show the map of its nearest ride.
+  useEffect(() => { setOpen(list[0]?.id ?? ''); }, [base?.name]);
   if (!c) return null;
   const byId = new Map(places.map((p) => [p.id, p]));
   const copy = c.disciplines?.[disc];
@@ -191,13 +200,13 @@ export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Pl
                       <span>from {start}</span>
                     </div>
                   </div>
-                  <span className="route-chev" aria-hidden>{isOpen ? '−' : '+'}</span>
+                  <span className="route-chev" aria-hidden>{isOpen ? 'Hide map' : 'See map'}</span>
                 </button>
                 {isOpen && (
                   <div className="route-body">
+                    <KomootMap route={r} />
                     {r.gallery && <RouteGallery route={r} />}
                     <p>{r.body}</p>
-                    <KomootMap route={r} />
                     <p className="route-via">{[...new Set(r.waypoints.map((w) => w.name))].join(' → ')}{r.shape === 'out-and-back' ? ' → back' : r.shape === 'loop' ? ' ↺' : ''}</p>
                     <div className="route-stops">
                       {r.stops.map((id) => byId.get(id)).filter(Boolean).map((p) => (
@@ -206,7 +215,7 @@ export function Cycling({ city, places, onPlace }: { city: CityGuide; places: Pl
                     </div>
                     <div className="cta-row" style={{ justifyContent: 'flex-start' }}>
                       {safeHref(r.komoot) && <a className="btn" href={safeHref(r.komoot)} target="_blank" rel="noreferrer">Open on Komoot (GPX)</a>}
-                      {safeHref(r.strava) && <a className="btn secondary" href={safeHref(r.strava)} target="_blank" rel="noreferrer">View on Strava</a>}
+                      {safeHref(r.strava) && <a className="btn secondary" href={safeHref(r.strava)} target="_blank" rel="noreferrer">Strava segment</a>}
                       {disc === 'road' && <a className="btn secondary" href={googleBikeUrl(r)} target="_blank" rel="noreferrer">Google Maps (cycling)</a>}
                       <a className="btn secondary" href={googleStaysUrl(start)} target="_blank" rel="noopener">Stays in {start}</a>
                       <a className="btn secondary" href={googleSearchUrl(`${disc === 'mtb' ? 'noleggio mountain bike' : 'noleggio bici'} ${start}`)} target="_blank" rel="noopener">Bike rental nearby</a>

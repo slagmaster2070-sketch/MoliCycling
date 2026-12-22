@@ -62,7 +62,7 @@ export default function App() {
   const mode = region ? 'drive' as const : 'walk' as const;
   // Regions: the visitor picks a base town; everything near-me and the day plan centre on it.
   const [baseName, setBaseName] = useState<string | undefined>();
-  const base: Town | undefined = city.towns?.find((t) => t.name === baseName) ?? city.towns?.[0];
+  const base: Town | undefined = city.towns?.find((t) => t.name === (baseName ?? config.defaultBase)) ?? city.towns?.[0];
   useEffect(() => { setBaseName(undefined); }, [city.slug]);
 
   useEffect(() => { const f = () => setKeysVer((v) => v + 1); window.addEventListener('cw:keys', f); return () => window.removeEventListener('cw:keys', f); }, []);
@@ -112,7 +112,7 @@ export default function App() {
       <main>
         <Hero city={city} />
         <LiveBar city={city} now={now} weather={weather} openCount={openCount} tonightCount={tonightCount} />
-        <Cycling city={city} places={city.places} onPlace={openPlace} />
+        <Cycling city={city} base={base} places={city.places} onPlace={openPlace} />
         <Chapters festivals={!!city.festivals?.length} />
         <Festivals city={city} now={now} onOpen={(f) => setOverlay({ t: 'festival', f })} />
         <Tradition city={city} places={city.places} onPlace={openPlace} onFestival={(f) => setOverlay({ t: 'festival', f })} />
