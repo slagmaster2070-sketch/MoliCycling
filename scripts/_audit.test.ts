@@ -1,5 +1,7 @@
 import { test } from 'vitest';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import M from '../src/content/photos.generated.json';
 import { CURATED } from '../src/content/cities';
 import { sigSingle, sigMulti, sigEvent } from '../src/data/photos';
@@ -21,5 +23,7 @@ test('audit', () => {
     for (const r of city.cycling?.routes ?? []) if (r.gallery) { multi(slug, `cycling riders: ${r.name}`, r.gallery.query, r.gallery.must, 4); multi(slug, `cycling land: ${r.name}`, r.gallery.fallbackQuery, undefined, 4); }
     for (const o of city.partner?.offers ?? []) single(slug, `offer: ${o.title}`, { photo: o.photo, name: o.title });
   }
-  writeFileSync(process.env.TEMP + '/mp/audit.tsv', out.join('\n'));
+  const dir = join(tmpdir(), 'mp');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'audit.tsv'), out.join('\n'));
 });
