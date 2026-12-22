@@ -36,6 +36,11 @@ const ownerPhoto = (dir: string, file: string, caption: string, credit: string, 
   srcset: `/photos/${dir}/${file}-768.jpg 768w, /photos/${dir}/${file}-1536.jpg 1536w`,
   credit, license: 'used with permission', pageUrl, caption,
 });
+const volturnoPhoto = (file: string, caption: string, w = 1297) => ({
+  src: `/photos/volturno/${file}-1536.jpg`, thumb: `/photos/volturno/${file}-768.jpg`,
+  srcset: `/photos/volturno/${file}-768.jpg 768w, /photos/volturno/${file}-1536.jpg ${w}w`,
+  credit: 'Supplied by the MoliCycling team', license: 'used with permission', pageUrl: '', caption,
+});
 const ausaPhoto = (file: string, caption: string) => ownerPhoto('ausa', file, caption, 'Ausa Ristorante', 'https://www.ausaristorante.it/');
 
 const towns: Town[] = [
@@ -246,6 +251,7 @@ const places: Place[] = [
 
   { id: 'ristorante-volturno', name: 'Ristorante Volturno', category: 'eat', area: 'Colli a Volturno', address: 'Via Fonticelle 16, 86073 Colli a Volturno (IS)',
     lat: 41.6030, lon: 14.1000, photo: 'none',
+    images: [volturnoPhoto('ravioli', 'Ravioli with fresh cherry tomatoes and basil at Ristorante Volturno'), volturnoPhoto('sala', 'The dining room at Ristorante Volturno', 1200)],
     tagline: 'A much-loved restaurant and bar in the upper Volturno valley. Order the ravioli scapolesi.',
     body: 'Molise home cooking in the valley below Colli a Volturno: hand-made pasta, local meat and the region’s cheeses, with a well-chosen wine list. Diners single out the ravioli scapolesi. It’s vegetarian-friendly, with gluten-free options, and has free parking. A perfect lunch stop on the Volturno cycling loop or after San Vincenzo al Volturno. Opening days vary, so call ahead.',
     links: [{ label: 'Call +39 0865 955215', url: 'tel:+390865955215' }, { label: 'TripAdvisor', url: 'https://www.tripadvisor.com/Restaurant_Review-g2530884-d3498765-Reviews-Volturno_Ristorante_e_Bar-Colli_a_Volturno_Province_of_Isernia_Molise.html' }],
